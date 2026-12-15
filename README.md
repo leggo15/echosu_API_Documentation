@@ -54,7 +54,7 @@ All tag data for a beatmap is exposed via the tag applications endpoint, filtere
 - **Authentication:** Required (Token or logged-in session)
 - **Query Parameters:**
 
-  - `beatmap_id` (recommended): string, the beatmap ID to fetch applications for. When present, the response is a lite representation (no embedded beatmap).
+  - `beatmap_id`: string, the beatmap ID to fetch applications for. When present, the response is a lite representation (no embedded beatmap).
   - `include` (optional): comma-separated extras. Supported:
     - `tag_counts`: attach `count` to each `tag` (applications per tag on this beatmap; excludes predictions by default)
     - `tag_timestamps`: attach `consensus_intervals` to each `tag` (aggregated intervals across users)
@@ -174,30 +174,39 @@ Interact with Beatmap data. Provides read-only operations and filtering.
 }
 ```
 
-### 3. Tag ViewSet
+3. Tag ViewSet
 
 Interact with Tag data. Provides standard read-only operations.
 
 - **Base URL:** `/api/tags/`
 - **Methods:** `GET`
 - **Authentication:** Required (Token or logged-in session)
+- **Query Parameters:**
+  - `include` (optional) accepts a comma-separated list of extras for both actions.
+    - `description` (or `descriptions`, `tag_descriptions`) adds the current `description` and the author's username in `description_author`. Both fields are omitted by default. Parent summaries stay unchanged.
+    - Tags without a description return `"description": ""`. The `description_author` field is `null` if the description is empty or the author is unknown.
 - **Actions:**
   - **List Tags**
     - **URL:** `/api/tags/`
     - **Method:** `GET`
     - **Description:** Retrieve a list of all tags.
+    - **Example:** `/api/tags/?include=description`
   - **Retrieve a Tag**
     - **URL:** `/api/tags/{id}/`
     - **Method:** `GET`
-    - **Description:** Retrieve specific tag by its ID.
+    - **Description:** Retrieve a specific tag by its ID.
+    - **Example:** `/api/tags/1/?include=description`
+    - **Response:**
 
 ```json
 {
     "id": 1,
     "name": "aim",
-    "category": "Mapping Genre",
-    "mode": "osu",
-    "parents": []
+    "category": "mapping_genre",
+    "mode": "std",
+    "parents": [],
+    "description": "Patterns that require precise cursor movement.",
+    "description_author": "mapper"
 }
 ```
 
