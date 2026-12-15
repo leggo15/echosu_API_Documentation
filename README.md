@@ -19,6 +19,7 @@ Source code can be found here: https://github.com/leggo15/Echosu/blob/main/echo/
   - [1. Fetch Tags for a Specific Beatmap](#1-fetch-tags-for-a-specific-beatmap)
   - [2. Toggle Tags on a Beatmap](#2-toggle-tags-on-a-beatmap)
   - [3. Fetch Filtered Beatmaps](#3-fetch-filtered-beatmaps)
+  - [4. Fetch Tag Descriptions and Authors](#4-fetch-tag-descriptions-and-authors)
 - [Example Scripts](#example-scripts)
 - [Error Handling](#error-handling)
 
@@ -54,7 +55,7 @@ All tag data for a beatmap is exposed via the tag applications endpoint, filtere
 - **Authentication:** Required (Token or logged-in session)
 - **Query Parameters:**
 
-  - `beatmap_id`: string, the beatmap ID to fetch applications for. When present, the response is a lite representation (no embedded beatmap).
+  - `beatmap_id` (recommended): string, the beatmap ID to fetch applications for. When present, the response is a lite representation (no embedded beatmap).
   - `include` (optional): comma-separated extras. Supported:
     - `tag_counts`: attach `count` to each `tag` (applications per tag on this beatmap; excludes predictions by default)
     - `tag_timestamps`: attach `consensus_intervals` to each `tag` (aggregated intervals across users)
@@ -174,7 +175,7 @@ Interact with Beatmap data. Provides read-only operations and filtering.
 }
 ```
 
-3. Tag ViewSet
+### 3. Tag ViewSet
 
 Interact with Tag data. Provides standard read-only operations.
 
@@ -190,25 +191,12 @@ Interact with Tag data. Provides standard read-only operations.
     - **URL:** `/api/tags/`
     - **Method:** `GET`
     - **Description:** Retrieve a list of all tags.
-    - **Example:** `/api/tags/?include=description`
   - **Retrieve a Tag**
     - **URL:** `/api/tags/{id}/`
     - **Method:** `GET`
     - **Description:** Retrieve a specific tag by its ID.
-    - **Example:** `/api/tags/1/?include=description`
-    - **Response:**
 
-```json
-{
-    "id": 1,
-    "name": "aim",
-    "category": "mapping_genre",
-    "mode": "std",
-    "parents": [],
-    "description": "Patterns that require precise cursor movement.",
-    "description_author": "mapper"
-}
-```
+See [Fetch Tag Descriptions and Authors](#4-fetch-tag-descriptions-and-authors) for examples of both requests.
 
 ### 4. Tag Application ViewSet
 
@@ -438,6 +426,40 @@ headers = {
         ]
     }
 ]
+```
+
+### 4. Fetch Tag Descriptions and Authors
+
+**Endpoints**
+
+```bash
+GET /api/tags/?include=description
+GET /api/tags/1/?include=description
+```
+
+**Headers**
+
+```python
+headers = {
+    'Authorization': f'Token {API_TOKEN}',
+    'Content-Type': 'application/json',
+}
+```
+
+**Response**
+
+The first request returns an array of tags. The second returns a single tag.
+
+```json
+{
+    "id": 1,
+    "name": "aim",
+    "category": "mapping_genre",
+    "mode": "std",
+    "parents": [],
+    "description": "Patterns that require precise cursor movement.",
+    "description_author": "mapper"
+}
 ```
 
 ## Example Scripts
